@@ -25,15 +25,18 @@ import androidx.compose.ui.unit.dp
 fun LocationDetailScreen(
     state: LocationDetailUiState,
     onAction: (LocationDetailUiAction) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showBackButton: Boolean = true
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(state.location?.name ?: "") },
                 navigationIcon = {
-                    TextButton(onClick = { onAction(LocationDetailUiAction.NavigateBack) }) {
-                        Text("← Retour")
+                    if (showBackButton) {
+                        TextButton(onClick = { onAction(LocationDetailUiAction.NavigateBack) }) {
+                            Text("← Retour")
+                        }
                     }
                 }
             )

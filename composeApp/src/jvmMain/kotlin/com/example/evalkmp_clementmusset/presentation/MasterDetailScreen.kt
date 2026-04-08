@@ -28,6 +28,8 @@ fun MasterDetailScreen(modifier: Modifier = Modifier) {
     val detailViewModel: LocationDetailViewModel = koinViewModel()
     val detailState by detailViewModel.state.collectAsState()
 
+    // Pont entre les deux ViewModels : quand la sélection change dans la liste,
+    // on déclenche le chargement du détail sans NavController ni callback explicite.
     LaunchedEffect(listState.selectedLocationId) {
         listState.selectedLocationId?.let { id ->
             detailViewModel.onAction(LocationDetailUiAction.LoadLocation(id))
@@ -54,7 +56,8 @@ fun MasterDetailScreen(modifier: Modifier = Modifier) {
                     detailViewModel.onAction(action)
                 }
             },
-            modifier = Modifier.weight(2f)
+            modifier = Modifier.weight(2f),
+            showBackButton = false
         )
     }
 }

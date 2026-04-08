@@ -5,7 +5,8 @@ import com.example.evalkmp_clementmusset.data.remote.dto.LocationDto
 import com.example.evalkmp_clementmusset.domain.model.Location
 
 // ── Dto → Domain ─────────────────────────────────────────────────────────────
-// INVARIANT : residentCount = residents.size (liste des URLs résidents de l'API)
+// residents est une List<String> d'URLs dans l'API Rick & Morty.
+// On ne stocke que le count — les URLs individuelles ne sont jamais utilisées dans l'app.
 fun LocationDto.toDomain(): Location = Location(
     id = id,
     name = name,

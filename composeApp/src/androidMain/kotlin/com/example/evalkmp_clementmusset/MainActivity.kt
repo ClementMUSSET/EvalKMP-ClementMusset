@@ -17,6 +17,7 @@ import com.example.evalkmp_clementmusset.presentation.locationdetail.LocationDet
 import com.example.evalkmp_clementmusset.presentation.locationlist.LocationListScreen
 import com.example.evalkmp_clementmusset.presentation.locationlist.LocationListUiAction
 import com.example.evalkmp_clementmusset.presentation.locationlist.LocationListViewModel
+import com.example.evalkmp_clementmusset.presentation.navigation.Screen
 import org.koin.compose.viewmodel.koinViewModel
 
 class MainActivity : ComponentActivity() {
@@ -35,8 +36,8 @@ class MainActivity : ComponentActivity() {
 private fun AppNavigation() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "location_list") {
-        composable("location_list") {
+    NavHost(navController = navController, startDestination = Screen.LocationList.route()) {
+        composable(Screen.ROUTE_LIST) {
             val viewModel: LocationListViewModel = koinViewModel()
             val state by viewModel.state.collectAsState()
             LocationListScreen(
@@ -44,13 +45,13 @@ private fun AppNavigation() {
                 onAction = { action ->
                     viewModel.onAction(action)
                     if (action is LocationListUiAction.OnLocationClick) {
-                        navController.navigate("location_detail/${action.locationId}")
+                        navController.navigate(Screen.LocationDetail(action.locationId).route())
                     }
                 }
             )
         }
 
-        composable("location_detail/{locationId}") { backStackEntry ->
+        composable(Screen.ROUTE_DETAIL_PATTERN) { backStackEntry ->
             val locationId = backStackEntry.arguments
                 ?.getString("locationId")?.toIntOrNull() ?: return@composable
             val viewModel: LocationDetailViewModel = koinViewModel(

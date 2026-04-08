@@ -8,6 +8,10 @@ import io.ktor.client.request.get
 
 private const val BASE_URL = "https://rickandmortyapi.com/api"
 
+/**
+ * Implémentation de [LocationService] utilisant Ktor pour interroger l'API Rick & Morty.
+ * @param client Client Ktor configuré avec ContentNegotiation JSON.
+ */
 class LocationServiceImpl(private val client: HttpClient) : LocationService {
 
     override suspend fun fetchLocations(): LocationListResponseDto =

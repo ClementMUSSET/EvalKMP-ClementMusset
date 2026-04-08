@@ -18,6 +18,8 @@ class LocationListViewModel(
     private val _state = MutableStateFlow(LocationListUiState())
     val state: StateFlow<LocationListUiState> = _state.asStateFlow()
 
+    // Chargement automatique au démarrage : l'écran liste doit toujours s'afficher rempli,
+    // sans que le Screen ait à émettre une action initiale.
     init {
         onAction(LocationListUiAction.LoadLocations)
     }
